@@ -1,0 +1,28 @@
+<div class="page">
+  <nav class="navbar">
+    <div class="brand">Angular sample</div>
+    <div class="nav-links">
+      <button
+        type="button"
+        class="nav-button"
+        [class.active]="activeView === 'viewer'"
+        (click)="setActiveView('viewer')"
+      >
+        Document Viewer
+      </button>
+      <button
+        type="button"
+        class="nav-button"
+        [class.active]="activeView === 'dog'"
+        (click)="setActiveView('dog')"
+      >
+        Dog Break
+      </button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <webviewer *ngIf="activeView === 'viewer'"></webviewer>
+    <app-dog-view *ngIf="activeView === 'dog'"></app-dog-view>
+  </div>
+</div>
